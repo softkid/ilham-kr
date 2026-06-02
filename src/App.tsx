@@ -187,32 +187,31 @@ export default function App() {
       }
 
       if (trimmed.startsWith("## ")) {
-        elements.push(<h2 key={idx} style={{ marginTop: "32px", color: "#fff", fontSize: "20px", fontWeight: 800, borderBottom: "1px solid var(--border-color)", paddingBottom: "8px", marginBottom: "16px" }}>{trimmed.replace("## ", "")}</h2>);
+        elements.push(<h2 key={idx}>{trimmed.replace("## ", "")}</h2>);
       } else if (trimmed.startsWith("### ")) {
-        elements.push(<h3 key={idx} style={{ marginTop: "24px", color: "var(--secondary)", fontSize: "16px", fontWeight: 700, marginBottom: "10px" }}>{trimmed.replace("### ", "")}</h3>);
+        elements.push(<h3 key={idx}>{trimmed.replace("### ", "")}</h3>);
       } else if (trimmed.startsWith("- **") || trimmed.startsWith("- ")) {
         const rawContent = trimmed.replace(/^- /, "");
-        // Format bold prefix
         const formatted = rawContent
           .replace(/^\*\*(.*?)\*\*:/, "<strong>$1</strong>:")
           .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
         
         elements.push(
-          <li key={idx} style={{ marginLeft: "20px", marginBottom: "8px", listStyleType: "square", color: "#d1d5db" }} dangerouslySetInnerHTML={{ __html: formatted }} />
+          <li key={idx} style={{ listStyleType: "square" }} dangerouslySetInnerHTML={{ __html: formatted }} />
         );
       } else if (trimmed.startsWith("1. **") || /^\d+\.\s/.test(trimmed)) {
         const formatted = trimmed
           .replace(/^\d+\.\s\*\*(.*?)\*\*:/, "<strong>$1</strong>:")
           .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
         elements.push(
-          <li key={idx} style={{ marginLeft: "20px", marginBottom: "8px", listStyleType: "decimal", color: "#d1d5db" }} dangerouslySetInnerHTML={{ __html: formatted }} />
+          <li key={idx} style={{ listStyleType: "decimal" }} dangerouslySetInnerHTML={{ __html: formatted }} />
         );
       } else if (trimmed === "") {
         // Skip spacer
       } else {
         const formatted = trimmed.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
         elements.push(
-          <p key={idx} style={{ marginBottom: "16px", color: "#d1d5db", fontSize: "14px", lineHeight: "1.7" }} dangerouslySetInnerHTML={{ __html: formatted }} />
+          <p key={idx} dangerouslySetInnerHTML={{ __html: formatted }} />
         );
       }
     });
@@ -242,7 +241,7 @@ export default function App() {
       const ctx = canvasRef.current.getContext("2d");
       if (ctx) {
         ctx.clearRect(0,0, 300, 150);
-        ctx.strokeStyle = "#10b981";
+        ctx.strokeStyle = "#3b82f6";
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(30, 75);
