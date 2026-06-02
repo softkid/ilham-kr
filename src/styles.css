@@ -36,6 +36,7 @@ body {
   color: var(--text-main);
   line-height: 1.6;
   overflow-x: hidden;
+  word-break: keep-all;
 }
 
 /* Shell and Layout */
@@ -161,7 +162,49 @@ header.navbar {
   background: linear-gradient(135deg, #ffffff 30%, #a7f3d0 70%, #fde68a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  word-break: keep-all;
 }
+
+/* Language Switcher */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  padding: 4px 8px;
+  border-radius: 99px;
+  gap: 4px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 99px;
+  transition: all 0.2s ease;
+  min-height: auto;
+}
+
+.lang-btn:hover {
+  color: var(--text-main);
+}
+
+.lang-btn.active {
+  background: var(--primary);
+  color: var(--text-inverse);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.lang-separator {
+  color: var(--border-color);
+  font-size: 10px;
+  user-select: none;
+}
+
 
 .hero p.lead {
   font-size: 18px;
