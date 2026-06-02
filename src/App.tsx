@@ -13,6 +13,7 @@ import {
   Shield, 
   Heart, 
   Car,
+  ExternalLink,
   Search,
   Globe,
   BookOpen,
@@ -57,6 +58,27 @@ const IconComponent = ({ name, size = 24 }: { name: string; size?: number }) => 
   };
   const SelectedIcon = icons[name] || HelpCircle;
   return <SelectedIcon size={size} />;
+};
+
+const getBrandUrl = (productName: string) => {
+  const lower = productName.toLowerCase();
+  let sub = "";
+  if (lower.includes("sign")) sub = "sign";
+  else if (lower.includes("face")) sub = "recruit";
+  else if (lower.includes("wallet") || lower.includes("bound")) sub = "wallet";
+  else if (lower.includes("care")) sub = "care";
+  else if (lower.includes("trade")) sub = "trade";
+  else if (lower.includes("life")) sub = "lifepass";
+  else if (lower.includes("will")) sub = "will";
+  else if (lower.includes("rescue")) sub = "rescue";
+  else if (lower.includes("folio")) sub = "folio";
+  else if (lower.includes("vow")) sub = "vow";
+  else if (lower.includes("pass")) sub = "pass";
+  else if (lower.includes("pet")) sub = "pet";
+  else if (lower.includes("drive")) sub = "drive";
+  else sub = lower.replace(/\s+/g, "");
+
+  return `https://${sub}.ilham.kr`;
 };
 
 export default function App() {
@@ -384,7 +406,18 @@ export default function App() {
                   <div className="eco-node-icon-box">
                     <IconComponent name={p.iconName} size={18} />
                   </div>
-                  <div className="eco-node-name">{p.name}</div>
+                  <div className="eco-node-name">
+                    <a
+                      href={getBrandUrl(p.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="brand-link"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {p.name}
+                      <ExternalLink size={11} style={{ display: "inline-block", marginLeft: "3px", verticalAlign: "middle" }} />
+                    </a>
+                  </div>
                   <div className="eco-node-name-kr">{p.nameKr}</div>
                 </div>
               );
@@ -455,7 +488,18 @@ export default function App() {
               </div>
 
               <div className="card-title-group">
-                <div className="card-name">{p.name}</div>
+                <div className="card-name">
+                  <a
+                    href={getBrandUrl(p.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="brand-link"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {p.name}
+                    <ExternalLink size={13} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
+                  </a>
+                </div>
                 <div className="card-name-kr">{p.nameKr}</div>
               </div>
 
@@ -508,7 +552,17 @@ export default function App() {
                 <span className="plan-eyebrow">
                   {t("modal.eyebrow." + selectedProduct.category)}
                 </span>
-                <div className="plan-title">{selectedProduct.name}</div>
+                <div className="plan-title">
+                  <a
+                    href={getBrandUrl(selectedProduct.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="brand-link"
+                  >
+                    {selectedProduct.name}
+                    <ExternalLink size={16} style={{ display: "inline-block", marginLeft: "6px", verticalAlign: "middle" }} />
+                  </a>
+                </div>
                 <div className="plan-subtitle">{selectedProduct.nameKr} | {selectedProduct.originalTitle[lang]}</div>
                 
                 {selectedProduct.award && (
