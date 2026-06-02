@@ -37,10 +37,6 @@ export const productsData: Product[] = [
       en: ["Risk Clause Detection", "Voice Explanation Summary", "Simultaneous Family Verification", "Real-Time Consent Check", "Liveness Detection Face Recognition"],
       ko: ["위험 조항 탐지", "음성 설명 요약", "가족 동시 검증", "실시간 동의 확인", "Liveness Detection 안면 인식"]
     },
-    award: {
-      en: "🏆 Winner of the 2025 We-Im Service Grand Prize",
-      ko: "🏆 2025년 We-Im 서비스 대상 수상작"
-    },
     fullPlan: {
       en: `## 1. Core Mechanism and Working Principles
 
