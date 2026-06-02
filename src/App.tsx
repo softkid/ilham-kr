@@ -360,8 +360,8 @@ export default function App() {
 
       {/* Interactive Ecosystem Node Visualizer */}
       <section className="ecosystem-section">
-        <h2 style={{ fontSize: "24px", fontWeight: "800", marginBottom: "8px" }}>{t("eco.title")}</h2>
-        <p style={{ color: "var(--text-muted)", fontSize: "14px", marginBottom: "30px" }}>
+        <h2>{t("eco.title")}</h2>
+        <p>
           {t("eco.desc")}
         </p>
         <div className="ecosystem-visualizer">
@@ -381,11 +381,11 @@ export default function App() {
                   onMouseLeave={() => setHoveredNodeId(null)}
                   onClick={() => handleNodeClick(p.id)}
                 >
-                  <div style={{ color: isActive ? "var(--secondary)" : "var(--primary)", marginBottom: "6px", display: "grid", placeItems: "center" }}>
+                  <div className="eco-node-icon-box">
                     <IconComponent name={p.iconName} size={18} />
                   </div>
-                  <div>{p.name}</div>
-                  <div style={{ fontSize: "9px", opacity: 0.7, marginTop: "2px" }}>{p.nameKr}</div>
+                  <div className="eco-node-name">{p.name}</div>
+                  <div className="eco-node-name-kr">{p.nameKr}</div>
                 </div>
               );
             })}

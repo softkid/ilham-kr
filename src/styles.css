@@ -209,6 +209,167 @@ header.navbar {
   line-height: 1.6;
 }
 
+/* Ecosystem Visualizer & Network Map UI */
+.ecosystem-section {
+  padding: 60px 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ecosystem-section h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-coal-black);
+  margin-bottom: 8px;
+}
+
+.ecosystem-section p {
+  color: var(--color-slate-gray);
+  font-size: 15px;
+  max-width: 760px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+.ecosystem-visualizer {
+  background-color: var(--color-canvas-white);
+  background-image: radial-gradient(var(--color-fog-gray) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--color-coal-black);
+  border-radius: 10px;
+  padding: 50px 30px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+/* Trunk schematic line from center hub to grid */
+.ecosystem-visualizer::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 130px;
+  bottom: 80px;
+  width: 2px;
+  border-left: 2px dashed var(--color-coal-black);
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.eco-center {
+  max-width: 380px;
+  margin: 0 auto 50px;
+  padding: 20px 30px;
+  background: var(--color-canvas-white);
+  border: 2px solid var(--color-coal-black);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0px var(--color-action-blue);
+  position: relative;
+  z-index: 2;
+}
+
+.eco-center h3 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-coal-black);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.eco-center p {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-action-blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.eco-node {
+  background: var(--color-canvas-white);
+  border: 1px solid var(--color-coal-black);
+  border-radius: 10px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Solder joint top node indicator */
+.eco-node::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-coal-black);
+  border: 2px solid var(--color-canvas-white);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.eco-node:hover,
+.eco-node.active-node {
+  border-color: var(--color-action-blue);
+  box-shadow: 4px 4px 0px var(--color-coal-black);
+  transform: translateY(-4px);
+}
+
+.eco-node:hover::before,
+.eco-node.active-node::before {
+  background-color: var(--color-action-blue);
+  border-color: var(--color-action-blue);
+}
+
+.eco-node-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: var(--color-action-blue);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+  margin-bottom: 10px;
+}
+
+.eco-node:hover .eco-node-icon-box,
+.eco-node.active-node .eco-node-icon-box {
+  background: var(--color-action-blue);
+  color: var(--color-canvas-white);
+}
+
+.eco-node-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-coal-black);
+}
+
+.eco-node-name-kr {
+  font-size: 10px;
+  color: var(--color-slate-gray);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+
 /* Control Hub & Filters */
 .main-content {
   padding: 40px;
